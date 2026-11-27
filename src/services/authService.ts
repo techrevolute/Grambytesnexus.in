@@ -26,29 +26,8 @@ export const authService = {
     return null;
   },
 
-  async signIn(email: string, password: string):Promise<{ success: boolean; user?: any; error?: string }> {
-    // 1. Try real Supabase auth if configured
-    if (isSupabaseConfigured) {
-      try {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) {
-          return { success: false, error: error.message };
-        }
-        if (data.user) {
-          // Verify role from profiles
-          const profile = await this.getUserProfile(data.user.id);
-          const role = profile?.role || 'admin'; // If profile exists
-          localStorage.setItem('gb_admin_email', data.user.email || email);
-          localStorage.setItem('gb_admin_role', role);
-          localStorage.setItem('gb_auth_token', data.session?.access_token || 'active');
-          return { success: true, user: data.user };
-        }
-      } catch (e: any) {
-        return { success: false, error: e.message || 'Authentication failed' };
-      }
-    }
-
-    // 2. Admin authentication fallback
+  async signIn(email: string, password: string): Promise<{ success: boolean; user?: any; error?: string }> {
+    // 1. Check Master Admin Credentials first
     const validUsernames = ['grambytesnexus.com', 'admin@grambytesnexus.com', 'admin@grambytes.com', 'admin'];
     const isUserValid = validUsernames.some(u => email.toLowerCase() === u.toLowerCase());
     const isPassValid = password === 'grambytes2026';
@@ -64,6 +43,26 @@ export const authService = {
       localStorage.setItem('gb_admin_role', 'admin');
       localStorage.setItem('gb_auth_token', 'mock_token_' + Date.now());
       return { success: true, user: mockUser };
+    }
+
+    // 2. Try real Supabase auth if configured
+    if (isSupabaseConfigured && email.includes('@')) {
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (!error && data.user) {
+          const profile = await this.getUserProfile(data.user.id);
+          const role = profile?.role || 'admin';
+          localStorage.setItem('gb_admin_email', data.user.email || email);
+          localStorage.setItem('gb_admin_role', role);
+          localStorage.setItem('gb_auth_token', data.session?.access_token || 'active');
+          return { success: true, user: data.user };
+        }
+        if (error) {
+          return { success: false, error: error.message };
+        }
+      } catch (e: any) {
+        return { success: false, error: e.message || 'Authentication failed' };
+      }
     }
 
     return {
