@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 35% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 12%;
+    --primary: 215 60% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 97%;
+    --secondary-foreground: 215 35% 12%;
+    --muted: 210 16% 95%;
+    --muted-foreground: 215 20% 45%;
+    --accent: 210 90% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 215 60% 22%;
+    --radius: 0.5rem;
+
+    --navy-deep: 215 60% 12%;
+    --navy-mid: 215 60% 22%;
+    --navy-light: 215 50% 35%;
+    --electric-blue: 210 90% 50%;
+    --sky-blue: 205 80% 60%;
+    --gray-soft: 210 16% 95%;
+    --gray-mid: 215 12% 75%;
+    --gray-section: 210 20% 97%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.section-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0d80f2;
+}
+
+.accent-dot {
+  width: 40px;
+  height: 3px;
+  background: #0d80f2;
+  border-radius: 2px;
+}
+
+.card-hover {
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  box-shadow: 0 12px 32px rgba(22, 47, 89, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(13, 128, 242, 0.35);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
